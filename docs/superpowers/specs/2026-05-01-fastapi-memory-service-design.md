@@ -11,13 +11,14 @@ A FastAPI service in `app/` that exposes CRUD operations over the `AsyncMemory` 
 
 ```
 app/
-  main.py          # FastAPI app + lifespan
   config.py        # pydantic-settings Settings
   dependencies.py  # AsyncMemory singleton (injected via Depends)
   schemas.py       # Pydantic request/response models
   api/
-    __init__.py
-    memories.py    # all memory endpoints
+    main.py        # FastAPI app + lifespan
+    routers/
+      __init__.py
+      memories.py  # all memory endpoints
 ```
 
 ## Configuration (`app/config.py`)
@@ -39,7 +40,7 @@ A `get_settings()` function cached with `@lru_cache` ensures env vars are read o
 
 ## Dependencies (`app/dependencies.py`)
 
-A single `AsyncMemory` instance is created during the FastAPI `lifespan` and stored in `app.state.memory`. Exposed via a `get_memory()` dependency function used with `Depends`.
+A single `AsyncMemory` instance is created during the FastAPI `lifespan` in `app/api/main.py` and stored in `app.state.memory`. Exposed via a `get_memory()` dependency function used with `Depends`.
 
 LangChain objects are wired into `MemoryConfig`:
 
@@ -94,7 +95,7 @@ class MemoryResponse(BaseModel):
     results: list[dict]
 ```
 
-## API Routes (`app/api/memories.py`)
+## API Routes (`app/api/routers/memories.py`)
 
 Router prefix: `/memories`
 
