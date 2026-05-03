@@ -1,8 +1,9 @@
+import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_DEFAULT_HISTORY_DB_PATH = "~/.mem0/history.db"
+_DEFAULT_HISTORY_DB_PATH = os.path.join(os.path.expanduser("~"), ".mem0", "history.db")
 
 
 class Settings(BaseSettings):
