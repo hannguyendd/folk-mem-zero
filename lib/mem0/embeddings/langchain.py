@@ -19,7 +19,7 @@ class LangchainEmbedding(EmbeddingBase):
         if not isinstance(self.config.model, Embeddings):
             raise ValueError("`model` must be an instance of Embeddings")
 
-        self.langchain_model = self.config.model
+        self.langchain_model: Embeddings = self.config.model
 
     def embed(self, text, memory_action: Optional[Literal["add", "search", "update"]] = None):
         """

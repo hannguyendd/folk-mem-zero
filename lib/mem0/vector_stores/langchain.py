@@ -83,13 +83,13 @@ class LangchainVectorStore(VectorStoreBase):
         Insert vectors into the LangChain vectorstore.
         """
         # Check if client has add_embeddings method
-        if hasattr(self.client, "add_embeddings"):
-            # Some LangChain vectorstores have a direct add_embeddings method
-            self.client.add_embeddings(embeddings=vectors, metadatas=payloads, ids=ids)
-        else:
-            # Fallback to add_texts method
-            texts = [payload.get("data", "") for payload in payloads] if payloads else [""] * len(vectors)
-            self.client.add_texts(texts=texts, metadatas=payloads, ids=ids)
+        # if hasattr(self.client, "add_embeddings"):
+        #     # Some LangChain vectorstores have a direct add_embeddings method
+        #     self.client.add_embeddings(embeddings=vectors, metadatas=payloads, ids=ids)
+        # else:
+        # Fallback to add_texts method
+        texts = [payload.get("data", "") for payload in payloads] if payloads else [""] * len(vectors)
+        self.client.add_texts(texts=texts, metadatas=payloads, ids=ids)
 
     def search(self, query: str, vectors: List[List[float]], top_k: int = 5, filters: Optional[Dict] = None):
         """

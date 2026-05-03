@@ -1,11 +1,10 @@
 import asyncio
 from copy import deepcopy
-import datetime
+from datetime import datetime, timezone
 import gc
 import hashlib
 import json
 import logging
-from time import timezone
 from typing import Dict, Optional
 import uuid
 
