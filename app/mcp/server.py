@@ -147,5 +147,49 @@ async def delete_memory(memory_id: str) -> dict:
     return await memory.delete(memory_id)
 
 
+@mcp.tool()
+async def delete_all_memories(
+    user_id: str | None = None,
+    agent_id: str | None = None,
+    run_id: str | None = None,
+) -> dict:
+    """Delete all memories for a given scope.
+
+    Permanently removes every memory belonging to the specified entity.
+    Provide at least one of user_id, agent_id, or run_id.
+
+    Args:
+        user_id: Delete all memories for this user.
+        agent_id: Delete all memories for this agent.
+        run_id: Delete all memories for this session.
+    """
+    return await memory.delete_all(user_id=user_id, agent_id=agent_id, run_id=run_id)
+
+
+@mcp.tool()
+async def get_memory_history(memory_id: str) -> dict:
+    """Get the change history of a memory.
+
+    Returns all recorded events (ADD, UPDATE, DELETE) for a specific memory,
+    ordered chronologically. Useful for auditing how a memory evolved.
+
+    Args:
+        memory_id: The unique identifier of the memory.
+    """
+    results = await memory.history(memory_id)
+    return {"results": results}
+
+
+@mcp.tool()
+async def reset_memory() -> dict:
+    """Reset the entire memory store.
+
+    WARNING: This permanently deletes ALL memories across ALL users, agents,
+    and sessions. This action cannot be undone. Use with extreme caution.
+    """
+    await memory.reset()
+    return {"message": "All memories have been reset."}
+
+
 if __name__ == "__main__":
     mcp.run(transport="sse", host="0.0.0.0", port=settings.mcp_port)
