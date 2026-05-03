@@ -77,5 +77,45 @@ async def search_memories(
     return await memory.search(query, filters=filters, top_k=top_k, threshold=threshold)
 
 
+@mcp.tool()
+async def get_memory(memory_id: str) -> dict | None:
+    """Retrieve a single memory by its ID.
+
+    Returns the memory object with its content and metadata, or None if not found.
+
+    Args:
+        memory_id: The unique identifier of the memory to retrieve.
+    """
+    return await memory.get(memory_id)
+
+
+@mcp.tool()
+async def list_memories(
+    user_id: str | None = None,
+    agent_id: str | None = None,
+    run_id: str | None = None,
+    top_k: int = 20,
+) -> dict:
+    """List all memories for a given scope.
+
+    Returns all stored memories for the specified entity. Provide at least one
+    of user_id, agent_id, or run_id to scope the results.
+
+    Args:
+        user_id: List memories belonging to this user.
+        agent_id: List memories belonging to this agent.
+        run_id: List memories belonging to this session.
+        top_k: Maximum number of memories to return (default 20).
+    """
+    filters: dict = {}
+    if user_id:
+        filters["user_id"] = user_id
+    if agent_id:
+        filters["agent_id"] = agent_id
+    if run_id:
+        filters["run_id"] = run_id
+    return await memory.get_all(filters=filters, top_k=top_k)
+
+
 if __name__ == "__main__":
     mcp.run(transport="sse", host="0.0.0.0", port=settings.mcp_port)

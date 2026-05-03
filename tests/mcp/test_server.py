@@ -47,3 +47,32 @@ async def test_search_memories(mock_memory):
         threshold=0.1,
     )
     assert result == {"results": [{"id": "mem-1", "memory": "likes hiking", "score": 0.95}]}
+
+
+@pytest.mark.asyncio
+async def test_get_memory(mock_memory):
+    mock_memory.get = AsyncMock(return_value={"id": "mem-1", "memory": "likes hiking"})
+    with patch("app.mcp.server.memory", mock_memory):
+        import app.mcp.server as srv
+        result = await srv.get_memory(memory_id="mem-1")
+    mock_memory.get.assert_called_once_with("mem-1")
+    assert result == {"id": "mem-1", "memory": "likes hiking"}
+
+
+@pytest.mark.asyncio
+async def test_get_memory_not_found(mock_memory):
+    mock_memory.get = AsyncMock(return_value=None)
+    with patch("app.mcp.server.memory", mock_memory):
+        import app.mcp.server as srv
+        result = await srv.get_memory(memory_id="missing")
+    assert result is None
+
+
+@pytest.mark.asyncio
+async def test_list_memories(mock_memory):
+    mock_memory.get_all = AsyncMock(return_value={"results": [{"id": "mem-1", "memory": "likes hiking"}]})
+    with patch("app.mcp.server.memory", mock_memory):
+        import app.mcp.server as srv
+        result = await srv.list_memories(user_id="user-123", top_k=5)
+    mock_memory.get_all.assert_called_once_with(filters={"user_id": "user-123"}, top_k=5)
+    assert result == {"results": [{"id": "mem-1", "memory": "likes hiking"}]}
