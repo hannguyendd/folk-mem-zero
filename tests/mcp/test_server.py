@@ -76,3 +76,23 @@ async def test_list_memories(mock_memory):
         result = await srv.list_memories(user_id="user-123", top_k=5)
     mock_memory.get_all.assert_called_once_with(filters={"user_id": "user-123"}, top_k=5)
     assert result == {"results": [{"id": "mem-1", "memory": "likes hiking"}]}
+
+
+@pytest.mark.asyncio
+async def test_update_memory(mock_memory):
+    mock_memory.update = AsyncMock(return_value={"message": "Memory updated successfully!"})
+    with patch("app.mcp.server.memory", mock_memory):
+        import app.mcp.server as srv
+        result = await srv.update_memory(memory_id="mem-1", data="loves hiking")
+    mock_memory.update.assert_called_once_with("mem-1", "loves hiking", None)
+    assert result == {"message": "Memory updated successfully!"}
+
+
+@pytest.mark.asyncio
+async def test_delete_memory(mock_memory):
+    mock_memory.delete = AsyncMock(return_value={"message": "Memory deleted successfully!"})
+    with patch("app.mcp.server.memory", mock_memory):
+        import app.mcp.server as srv
+        result = await srv.delete_memory(memory_id="mem-1")
+    mock_memory.delete.assert_called_once_with("mem-1")
+    assert result == {"message": "Memory deleted successfully!"}

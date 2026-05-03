@@ -117,5 +117,35 @@ async def list_memories(
     return await memory.get_all(filters=filters, top_k=top_k)
 
 
+@mcp.tool()
+async def update_memory(
+    memory_id: str,
+    data: str,
+    metadata: dict | None = None,
+) -> dict:
+    """Update the content of an existing memory.
+
+    Replaces the stored text of a memory with new data.
+
+    Args:
+        memory_id: The unique identifier of the memory to update.
+        data: The new text content for the memory.
+        metadata: Optional key-value pairs to update on the memory.
+    """
+    return await memory.update(memory_id, data, metadata)
+
+
+@mcp.tool()
+async def delete_memory(memory_id: str) -> dict:
+    """Delete a single memory by its ID.
+
+    Permanently removes the memory from the vector store and history.
+
+    Args:
+        memory_id: The unique identifier of the memory to delete.
+    """
+    return await memory.delete(memory_id)
+
+
 if __name__ == "__main__":
     mcp.run(transport="sse", host="0.0.0.0", port=settings.mcp_port)
