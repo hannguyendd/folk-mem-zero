@@ -51,16 +51,16 @@ cp .env.example .env
 
 ### Environment variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `OPENAI_API_KEY` | — | Required. OpenAI API key |
-| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Override for compatible endpoints |
-| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model |
-| `OPENAI_LLM_MODEL` | `gpt-4o` | LLM for memory extraction |
-| `PGVECTOR_CONNECTION` | `postgresql+psycopg://postgres:password@localhost:5432/vectordb` | Postgres connection string |
-| `PGVECTOR_COLLECTION_NAME` | `mem0_local` | Vector store collection name |
-| `HISTORY_DB_PATH` | `~/.mem0/history.db` | SQLite path for operation history |
-| `MCP_PORT` | `8001` | MCP server port |
+| Variable | Description |
+|---|---|
+| `OPENAI_API_KEY` | Required. Authenticates requests to the LLM and embedding provider |
+| `OPENAI_BASE_URL` | Base URL for the OpenAI-compatible API endpoint |
+| `OPENAI_EMBEDDING_MODEL` | Model used to embed memories and queries into vectors |
+| `OPENAI_LLM_MODEL` | LLM used to extract discrete facts from conversations |
+| `PGVECTOR_CONNECTION` | PostgreSQL connection string for the vector store |
+| `PGVECTOR_COLLECTION_NAME` | Namespace for the vector collection within Postgres |
+| `HISTORY_DB_PATH` | Path to the SQLite database that tracks memory operation history |
+| `MCP_PORT` | Port the MCP server listens on |
 
 ## Running
 
